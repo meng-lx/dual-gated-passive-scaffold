@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>High-tolerance dual-gated passive scaffolds</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10.4pt;
+  line-height: 1.55;
+  color: #111;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 26px 10px 60px;
+}
+h1 { font-size: 19pt; line-height: 1.25; margin: 0 0 0.8em; }
+h2 { font-size: 13.5pt; margin: 1.8em 0 0.55em; border-bottom: 1px solid #ccc; padding-bottom: 0.18em; }
+h3 { font-size: 11.5pt; margin: 1.35em 0 0.4em; }
+h1, h2, h3 { page-break-after: avoid; }
+p { margin: 0.55em 0; text-align: justify; }
+blockquote {
+  margin: 0.8em 0 1.2em;
+  padding: 0.35em 0.8em;
+  border-left: 3px solid #999;
+  color: #333;
+  font-size: 9.6pt;
+  background: #f7f7f7;
+}
+figure { margin: 1.15em 0 1.35em; page-break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; height: auto; }
+figcaption { font-size: 9pt; line-height: 1.4; color: #222; text-align: left; margin-top: 0.5em; }
+table { border-collapse: collapse; width: 100%; margin: 0.9em 0; font-size: 9.2pt; page-break-inside: avoid; }
+th, td { border-bottom: 1px solid #ddd; padding: 0.25em 0.4em; vertical-align: top; }
+th { background: #f3f3f3; font-weight: 600; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 0.9em; background: #f3f3f3; padding: 0.08em 0.25em; }
+pre { font-size: 8.8pt; background: #f6f6f6; padding: 0.7em; overflow-x: auto; }
+a { color: #1a4f8a; text-decoration: none; }
+.math.inline { white-space: nowrap; }
+.math.block { margin: 0.85em 0; text-align: center; overflow-x: auto; }
+hr { border: 0; border-top: 1px solid #ddd; margin: 1.4em 0; }
+@media print {
+  body { max-width: none; margin: 0; padding: 0; }
+  h2 { page-break-before: auto; }
+  figure, table { page-break-inside: avoid; }
+}
+</style>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    tags: 'ams'
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<h1>High-tolerance dual-gated passive scaffolds: a design-space analysis of geometric selectivity, Brownian capture, and thresholded field addressing</h1>
+<blockquote>
+<p><strong>Preprint v0.1</strong> — 2026-12-15 — not peer reviewed.<br />
+<strong>Status:</strong> model study; no experimental data are reported.<br />
+<strong>Author:</strong> meng-lx<br />
+<strong>Affiliation:</strong> Independent Researcher<br />
+<strong>Correspondence:</strong> meng-lx@qq.com<br />
+<strong>License:</strong> CC BY 4.0<br />
+<strong>Keywords:</strong> DNA origami; self-assembly; field-controlled assembly; Brownian capture; geometric selectivity; yield; design space</p>
+</blockquote>
+<hr />
+<h2>Abstract</h2>
+<p>Passive self-assembly of nanoscale building blocks is an attractive complement to top-down fabrication, but most field-controlled schemes are specified at the level of exact geometry and ideal activation. Here we analyze a minimal dual-gated passive scaffold that deliberately separates three functions: a single-type rigid three-arm module carries a geometric key; an asymmetric three-socket base selects orientation; and a second, thresholded field gates connection after a global first activation. We combine a rigid-body geometric model, diffusion-limited capture kinetics, a one-dimensional standing-wave activation model, and simple yield/cost bookkeeping. Monte Carlo and scaling analysis give a compact set of design rules. First, a strictly C3-symmetric module cannot distinguish 120° orientations; the minimal choice is one key arm and one matching socket. Second, the correct-capture probability per local placement scales approximately as <span class="math inline">\(g^3\)</span> for fixed key selectivity <span class="math inline">\(\kappa=\varepsilon L/\delta=2\)</span>, where <span class="math inline">\(g=\delta/L\)</span>. Third, <span class="math inline">\(\kappa\gtrsim2\)</span> suppresses wrong-orientation capture in the model, but maintaining <span class="math inline">\(\kappa=2\)</span> requires <span class="math inline">\(\varepsilon=2g\)</span>, so higher tolerance demands a longer key arm. Fourth, at 10 nM the per-site <span class="math inline">\(t_{95}\)</span> ranges from hours at <span class="math inline">\(g=0.06\)</span> to minutes at <span class="math inline">\(g=0.2\)</span> under the assumed parameters. Fifth, a field period <span class="math inline">\(p\)</span> gives an activation width <span class="math inline">\(w\approx(p/\pi)\sqrt{2\delta_E}\)</span>, a 2D-extrapolated areal address density <span class="math inline">\(\sim1/p^2\)</span>, and a phase-error tolerance in radians that is independent of <span class="math inline">\(p\)</span>. Sixth, device yield is exponentially sensitive to the number of sites <span class="math inline">\(N\)</span> and requires either high per-site success or redundancy. The model addresses periods of roughly 100 nm and activation widths of roughly 10 nm, not 10 nm pitch; the 100 nm-period example uses a 200 nm free-space mapping, not a DNA-safe illumination wavelength. All numbers are model outputs; no experimental realization is claimed. The purpose is to expose trade-offs and to provide falsifiable predictions for future single-site experiments.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Bottom-up self-assembly is attractive because it can, in principle, place many nanoscale components in parallel without a serial writing step. DNA origami has made this idea concrete: a long scaffold and short staple strands can fold into prescribed two- and three-dimensional shapes with nanometre-scale addressability [9]. The field has since expanded from static structures to dynamic, reconfigurable, and responsive systems [2,7,8], and externally applied electric or surface-potential fields have been used to control DNA assembly on surfaces [4]. At the same time, manufacturing remains a practical bottleneck: large DNA origami structures require long scaffolds and hundreds of staples, multiple assembly and purification steps, and careful control of ionic conditions [1,3]. Simulation tools and good-practice guidelines have matured enough to support quantitative design studies [5,6], but a parameter-level design space is still missing for many proposed architectures.</p>
+<p>This paper is not a proposal for a new lithography and does not claim a 10 nm pitch. It is a minimal design-space study of a <em>passive</em> scaffold that could be assembly-based and field-gated at the ~100 nm scale. The motivation is to answer a question that often appears after a schematic is drawn: <em>what combinations of manufacturing tolerance, orientation selectivity, capture time, field resolution, and yield are mutually compatible?</em> We deliberately avoid a full device proposal and instead ask what a simple, falsifiable model says about the trade-offs.</p>
+<p>The architecture analyzed here has two gates and three ingredients. A single-type rigid three-arm module has one longer "key" arm and two short arms. An asymmetric base has one matching key socket and two short sockets. A first, global activation releases the module's anchor end; the module then docks by Brownian motion. A second, spatially thresholded field opens the connection end only in regions where the field exceeds a threshold. The base supplies the fine geometric address and orientation; the field supplies a coarser activation gate. This separation is the central design idea: <em>do not ask the module to carry three orthogonal chemical types if a geometric key can do the orientation job, and do not ask the field to resolve the finest feature if the base can do it.</em></p>
+<p>The ingredients are not new. DNA origami placement (DOP) already uses shape complementarity between a lithographically patterned patch and an origami to set in-plane orientation and position; DOP reports about 95% single-origami occupancy, and a recent optimization raised orientation-matching yield from 33% to 77% [11], with a recent review surveying lithographic placement more broadly [12]. Shape-complementary, non-base-pairing interactions and programmed binding angles provide geometric specificity without orthogonal chemical labels [13,14]. Electric fields actuate DNA origami [15], substrate potential changes origami adsorption and lattice order [4], and three-arm DNA origami motifs are established in membrane-model systems [18]. At the design level, high-dimensional polyhedral yield landscapes have been mapped for equilibrium assembly of patchy DNA-origami particles [16], and scalable production and chip integration remain active concerns [17,19].</p>
+<p>What is not established, to our knowledge, is the particular reduced architecture analyzed here: a mobile single-type three-arm module with one geometric key, an asymmetric three-socket base, a global release followed by a thresholded field gate, and a design-space model that connects these geometric and kinetic variables to selectivity, capture time, yield, and cost. DOP fixes the patch on the substrate and relies on the shape of the origami; it does not add a mobile keyed module or a second field-gated connectivity step. The polyhedral design-space work addresses equilibrium yields of mutually interacting particles, not diffusion-limited capture with a spatially thresholded activation gate. We therefore claim neither the first use of shape-based orientation nor the first design-space treatment of self-assembly; the contribution is the specific combination and the falsifiable scaling and negative results in Sections 2–4.</p>
+<p>The contribution is fourfold. (i) We formulate a minimal geometric model with an explicit symmetry-breaking key and show why a strictly C3-symmetric module cannot orient. (ii) We couple that geometry to diffusion-limited capture kinetics and to a thresholded standing-wave model. (iii) We derive design rules for selectivity, tolerance, capture time, field period, phase error, yield, and cost bookkeeping. (iv) We state what the model does not claim and give falsifiable predictions for single-site experiments. We do not claim that field-controlled DNA assembly itself is new; the novelty is the coupled design-space analysis and the negative results that follow from it.</p>
+<h2>2. Design concept and model</h2>
+<h3>2.1 Architecture and scope</h3>
+<p>Scheme 1 shows the architecture. The module is a planar rigid three-arm star. Arm 1 is the key arm with length <span class="math inline">\(L(1+\varepsilon)\)</span>; arms 2 and 3 have length <span class="math inline">\(L\)</span>. The base has three sockets at the same three directions, with radii <span class="math inline">\(L(1+\varepsilon)\)</span>, <span class="math inline">\(L\)</span>, and <span class="math inline">\(L\)</span>. The module is therefore <em>single-type</em> but <em>not</em> C3-symmetric: the key arm is the only feature that labels one direction. The base is likewise asymmetric, with one key socket.</p>
+<figure><img src="figures/fig0_architecture.png" alt="Figure" /><figcaption>Scheme 1. Dual-gated passive scaffold. The module (left) is a single type with one long key arm; the base (right) has one matching key socket and two short sockets. The bottom row shows the intended sequence: global release of the anchor (A), Brownian capture at the base, thresholded field opening of the connection (B), and formation of a passive scaffold.</figcaption></figure>
+<p>The two gates are treated differently in this paper. The first gate is assumed to be ideal and global: it releases the anchor end on all modules, with no spatial selectivity. The second gate is the one we model: a field pattern opens the connection end only where the local field is above a threshold. The chemical implementation of either gate—photolabile groups, ligand exchange, DNA strand displacement, or another mechanism—is outside the scope of the model. We model the gates as binary switches, not as chemical reaction networks.</p>
+<p>The base is assumed to be fabricated externally; we do not assume self-bootstrapping. The base supplies the precise socket geometry and orientation. The field pattern supplies a coarser gate: we assume one address per field period, and a base array aligned to the pattern. If several sockets lie within one activated region, they share the same gate; the field alone does not distinguish them. This division is important for interpreting the address-density numbers below.</p>
+<p>The model is material-agnostic. DNA origami, protein cages, or colloidal clusters could in principle provide a rigid three-arm module, but we do not assume any specific chemistry. The numerical examples use DNA-origami-scale dimensions (<span class="math inline">\(L=30\)</span> nm) for concreteness. The architecture is not proposed as a replacement for lithography; the relevant length scale is the period of the field pattern, not the 10 nm scale of advanced lithographic nodes.</p>
+<h3>2.2 Geometry and orientation selectivity</h3>
+<p>Let <span class="math inline">\(\delta\)</span> be the contact tolerance at a socket. Define</p>
+<div class="math block">\[g=\frac{\delta}{L},\qquad \kappa=\frac{\varepsilon L}{\delta}=\frac{\varepsilon}{g}. \tag{1}\]</div>
+<p>Here <span class="math inline">\(g\)</span> is the normalized docking tolerance and <span class="math inline">\(\kappa\)</span> is the key selectivity: the length difference between the key arm and a short arm, divided by the contact tolerance. For a planar rigid module, only cyclic orientations are considered. If the module is in sector <span class="math inline">\(k\in\{0,1,2\}\)</span>, arm <span class="math inline">\(i\)</span> is paired with socket <span class="math inline">\(i+k\pmod 3\)</span>. A capture is counted when all three arm tips lie within <span class="math inline">\(\delta\)</span> of their paired sockets. Sector <span class="math inline">\(k=0\)</span> is correct; <span class="math inline">\(k=1,2\)</span> are 120° wrong orientations. Mirror or flipped orientations are excluded because the module is assumed planar and rigid.</p>
+<p>If the module is strictly C3-symmetric, the three arms are physically indistinguishable. An asymmetric base can create a preferred <em>position</em>, but it cannot tell which identical arm is which; the module has no internal label to match the base's key. The module itself must therefore contain a symmetry-breaking feature; a base asymmetry alone cannot label identical arms. The minimal choice used here is one key arm on the module and one matching key socket on the base. This point is a hard geometric constraint, not a tuning parameter.</p>
+<p>The capture probability per local placement is estimated by Monte Carlo. For each sector, the module center is sampled uniformly in a disk of radius <span class="math inline">\(R_c=L\)</span>, and the orientation is sampled in a window of width 1.2 rad around the sector center. A local sampling radius</p>
+<div class="math block">\[R_u=\min(5\delta,\,0.9L) \tag{2}\]</div>
+<p>is used to avoid wasting samples on impossible distances. If <span class="math inline">\(f_{{\rm local},k}\)</span> is the fraction of local samples satisfying the three-contact condition, the sector probability is</p>
+<div class="math block">\[p_k=f_{{\rm local},k}\,\frac{\Delta\theta}{2\pi}\left(\frac{R_u}{R_c}\right)^2, \tag{3}\]</div>
+<p>with <span class="math inline">\(\Delta\theta=1.2\)</span> rad. The quantities reported below are</p>
+<div class="math block">\[p_{\rm correct}=p_0,\quad
+p_{\rm wrong}=p_1+p_2,\quad
+p_{\rm total}=p_0+p_1+p_2,\quad
+f_{\rm correct}=\frac{p_0}{p_{\rm total}}. \tag{4}\]</div>
+<p>All probabilities are per independent local placement, not per unit time. Each data point uses <span class="math inline">\(N=1{,}000{,}000\)</span> samples. The smallest correct-capture count is about 900, and the rarest wrong-capture count is 89, so the quoted smaller probabilities should be read as a few percent, not to the last digit. The rarest wrong-orientation point, <span class="math inline">\(\kappa=1.5\)</span>, has a 95% confidence interval of <span class="math inline">\(3.4\times10^{-6}\)</span> to <span class="math inline">\(5.5\times10^{-6}\)</span>. The local sampling window is intended to cover the capture basin at these parameters; runs with larger windows changed the reported probabilities by at most about 10%, which is included in the quoted uncertainty. The window is therefore a computational convenience, not an additional physical assumption.</p>
+<p>For the wrong cyclic orientation, the key arm faces a short socket and one short arm faces the key socket, leaving two radial mismatches of <span class="math inline">\(\kappa\delta\)</span> and one matched contact. Minimizing the maximum residual over rigid translation and rotation gives <span class="math inline">\(\kappa\delta/\sqrt{3}\)</span> for this three-socket geometry; hence <span class="math inline">\(\kappa>\sqrt{3}\)</span> is the geometric exclusion threshold, while the conservative design rule <span class="math inline">\(\kappa\gtrsim2\)</span> used below is safe.</p>
+<h3>2.3 Brownian encounters and a mean-field kinetic layer</h3>
+<p>The module is approximated as a sphere of hydrodynamic radius <span class="math inline">\(R_h=L/2\)</span>. Its diffusion coefficient and the Smoluchowski encounter rate with a target of radius <span class="math inline">\(L\)</span> are [10]</p>
+<div class="math block">\[D=\frac{k_BT}{6\pi\eta R_h},\qquad
+k_{\rm enc}=4\pi D(R_h+L)=6\pi D L. \tag{5}\]</div>
+<p>For <span class="math inline">\(L=30\)</span> nm, <span class="math inline">\(T=300\)</span> K, and <span class="math inline">\(\eta=10^{-3}\)</span> Pa s, this gives <span class="math inline">\(D=1.465\times10^{-11}\)</span> m<span class="math inline">\(^2\)</span>/s and <span class="math inline">\(k_{\rm enc}=8.284\times10^{-18}\)</span> m<span class="math inline">\(^3\)</span>/s. A concentration <span class="math inline">\(C\)</span> in nM is converted by</p>
+<div class="math block">\[C[{\rm m^{-3}}]=C_{\rm nM}\times10^{-9}\times1000\times N_A. \tag{6}\]</div>
+<p>The effective correct and wrong capture rates are</p>
+<div class="math block">\[k_c=k_{\rm enc}C\,p_{\rm correct}\,p_{\rm angle}\,p_{\rm no\text{-}cross},\qquad
+k_w=k_{\rm enc}C\,p_{\rm wrong}. \tag{7}\]</div>
+<p>Equation (7) is a mean-field construction, not a first-passage calculation. The Monte Carlo <span class="math inline">\(p_{\rm correct}\)</span> is the fraction of uniform local placements that fall in the capture basin. Multiplying it by a Smoluchowski encounter rate assumes that each encounter resamples that local distribution; a real diffusive encounter enters the interaction region with a non-uniform position and orientation distribution. A first-passage treatment would solve the Smoluchowski equation in position and orientation, which we do not attempt here. The absolute rates should therefore be read as order-of-magnitude estimates; the geometric scalings, selectivity, and parameter comparisons are the robust outputs.</p>
+<p>The factor</p>
+<div class="math block">\[p_{\rm angle}={\rm erf}\!\left(\frac{g_\theta}{\sqrt2\,\sigma_\theta}\right),\qquad
+g_\theta=\frac{\delta}{L(1+\varepsilon)}=\frac{g}{1+\varepsilon}. \tag{8}\]</div>
+<p>is the fraction of modules whose manufacturing angle error lies within the tolerance of the key arm; <span class="math inline">\(\sigma_\theta\)</span> is the standard deviation of the angle error. The short arms have the larger angular tolerance <span class="math inline">\(g\)</span>, but the key arm is the limiting arm. This is a factorized approximation: it multiplies an ideal-shape Monte Carlo by a tolerance fraction rather than sampling shape errors and orientation jointly. The hydrodynamic radius is held at <span class="math inline">\(R_h=L/2\)</span>; the key arm is treated as a thin appendage whose length does not change the body radius. This makes the absolute rates approximate and is adequate for the scaling comparison only. The factor <span class="math inline">\(p_{\rm no\text{-}cross}\)</span> is an assumed non-specific loss; the value 0.98 used here is a placeholder, not a fitted or measured number. It should be calibrated experimentally.</p>
+<p>For a conservative design estimate, <span class="math inline">\(p_{\rm angle}\)</span> is applied to the correct channel only; the wrong channel is treated as shape-tolerant. This overstates wrong capture and understates clean yield. Treating both channels symmetrically would multiply <span class="math inline">\(k_w\)</span> by the same factor and shift the yield curves, but it would not change the geometry-only selectivity in Figure 1.</p>
+<p>In the selective regime <span class="math inline">\(\kappa>\sqrt3\)</span> the wrong-orientation channel is geometrically excluded, so <span class="math inline">\(p_{\rm wrong}=0\)</span> and the per-site probability of at least one correct capture by time <span class="math inline">\(t\)</span> is</p>
+<div class="math block">\[q(t)=1-e^{-k_ct}. \tag{9}\]</div>
+<p>For <span class="math inline">\(\kappa<\sqrt3\)</span> a wrong capture can occupy a site; we do not interpret <span class="math inline">\(q\)</span> as a clean yield and do not use those points in the yield figures. The time by which 95% of sites have had at least one correct capture is</p>
+<div class="math block">\[t_{95}=\frac{-\ln 0.05}{k_c}. \tag{10}\]</div>
+<p>The model assumes a dilute bath, a reservoir that is not depleted, and independent sites. At 10 nM, <span class="math inline">\(k_{\rm enc}C\approx49.9\)</span> s<span class="math inline">\(^{-1}\)</span> per site: encounters are frequent. The bottleneck is not the encounter rate but the small probability that a local placement is in the correct position and orientation.</p>
+<h3>2.4 Thresholded field addressing</h3>
+<p>The second gate is modeled as a one-dimensional sinusoidal field along <span class="math inline">\(x\)</span>; its activated regions are parallel stripes. With a bias <span class="math inline">\(E_b\)</span>, amplitude <span class="math inline">\(E_a\)</span>, and peak <span class="math inline">\(E_{\rm peak}=E_b+E_a\)</span>,</p>
+<div class="math block">\[E(x)=E_b+E_a\cos\!\left(\frac{2\pi x}{p}\right), \tag{11}\]</div>
+<p>where <span class="math inline">\(p\)</span> is the pattern period. For normal incidence in a medium of index <span class="math inline">\(n\)</span>, <span class="math inline">\(p\approx\lambda/(2n)\)</span>; the numerical examples use <span class="math inline">\(n=1\)</span> and quote the free-space wavelength only as an order-of-magnitude mapping. The threshold is set a fraction <span class="math inline">\(\delta_E\)</span> of the amplitude below the peak,</p>
+<div class="math block">\[E_{\rm th}=E_{\rm peak}-\delta_E E_a. \tag{12}\]</div>
+<p>The full width in which <span class="math inline">\(E(x)\ge E_{\rm th}\)</span> is</p>
+<div class="math block">\[w=\frac{p}{\pi}\arccos(1-\delta_E)
+\approx\frac{p}{\pi}\sqrt{2\delta_E}\quad(\delta_E\ll1). \tag{13}\]</div>
+<p>A phase error <span class="math inline">\(\sigma_\phi\)</span> shifts the pattern by</p>
+<div class="math block">\[\Delta x=\frac{p\,\sigma_\phi}{2\pi}, \tag{14}\]</div>
+<p>The one-dimensional field defines a line density, for one stripe per period,</p>
+<div class="math block">\[\rho_1=\frac{1}{p}. \tag{15}\]</div>
+<p>If the pattern is extended periodically along a second, orthogonal direction with the same period, the areal density is <span class="math inline">\(\rho_2=1/p^2\)</span>. That second period is an explicit extra assumption, not a consequence of the one-dimensional model; Table 6 and Figure 5 report the 2D areal value as an extrapolation. </p>
+<p>The maximum first-order gradient is</p>
+<div class="math block">\[\left|\frac{dE}{dx}\right|_{\max}=\frac{2\pi E_a}{p}. \tag{16}\]</div>
+<p>Equation (16) is the reason for using a peak-referenced threshold rather than a gradient threshold: the gradient at a peak is zero, and the maximum gradient falls as <span class="math inline">\(1/p\)</span>. At long periods it becomes progressively harder to trigger with a fixed gradient threshold. A threshold referenced to the peak–valley contrast depends on <span class="math inline">\(\delta_E\)</span>, not directly on <span class="math inline">\(p\)</span>. The 200 nm value in Table 6 is the free-space wavelength <span class="math inline">\(\lambda=2p\)</span> for the <span class="math inline">\(p=100\)</span> nm example, not the period; it is a field-addressing scale, not a claim that 200 nm light can illuminate DNA directly. DNA absorbs strongly in the deep ultraviolet, and a photochemical gate would require a separate chemistry and probably a longer wavelength or a two-photon scheme.</p>
+<h3>2.5 Yield, redundancy, and cost bookkeeping</h3>
+<p>For <span class="math inline">\(N\)</span> independent sites, with base yield <span class="math inline">\(Y_{\rm base}\)</span> and module yield <span class="math inline">\(Y_{\rm module}\)</span>,</p>
+<div class="math block">\[Y=Y_{\rm base}\left(Y_{\rm module}\,q\right)^N. \tag{17}\]</div>
+<p>If each site is attempted up to <span class="math inline">\(r\)</span> times with fresh modules, and failed attempts can be removed or cleaned, the per-attempt success probability is <span class="math inline">\(Y_{\rm module}q\)</span> and the per-site success after <span class="math inline">\(r\)</span> attempts is</p>
+<div class="math block">\[Q_r=1-\left(1-Y_{\rm module}q\right)^r,\qquad
+Y_r=Y_{\rm base}\,Q_r^N. \tag{18}\]</div>
+<p>This assumes a failed attempt does not permanently block the site; if it does, <span class="math inline">\(r\)</span> is not simply additive. Redundancy increases the number of modules, activation/cleanup steps, and detection events. We do not model those costs numerically, but the bookkeeping below charges <span class="math inline">\(r\)</span> modules and <span class="math inline">\(r\)</span> process steps per site. We distinguish three cost cases. Here <span class="math inline">\(C_{\rm base}\)</span> is the per-device base cost, <span class="math inline">\(C_{\rm module}\)</span> the cost of one module, <span class="math inline">\(C_{\rm master}\)</span> a master-template cost, <span class="math inline">\(C_{\rm replica}\)</span> the cost of one replica made from that master, <span class="math inline">\(M\)</span> the number of replicas, <span class="math inline">\(C_{\rm step}\)</span> the cost per layer per attempt, and <span class="math inline">\(N_{\rm layer}\)</span> the number of capture/activation layers. If the base is part of the device, the cost per device is</p>
+<div class="math block">\[C_{\rm device}=C_{\rm base}+N r\frac{C_{\rm module}}{Y_{\rm module}}+C_{\rm process}. \tag{19}\]</div>
+<p>If the base is a physical master that is replicated <span class="math inline">\(M\)</span> times, the master cost is amortized:</p>
+<div class="math block">\[C_{\rm device}=\frac{C_{\rm master}+M C_{\rm replica}}{M}
++N r\frac{C_{\rm module}}{Y_{\rm module}}+C_{\rm process}. \tag{20}\]</div>
+<p>If the base is only a <em>design</em> reuse (shared CAD, masks, or process recipes), there is no material amortization; the per-device base cost remains. The process cost can be approximated as</p>
+<div class="math block">\[C_{\rm process}=C_{\rm step}\,N_{\rm layer}\,r, \tag{21}\]</div>
+<p>This is a linear accounting, not a full cost model; rework and scrap would make the true cost higher. We do not assign numerical costs because no quotations or experimental yields are available. The purpose of Equations (19)–(21) is to prevent a common category error: <em>design reuse is not the same as physical reuse</em>.</p>
+<h3>2.6 Parameter values and numerical methods</h3>
+<p>Table 1 lists the nominal parameters. The geometry Monte Carlo uses 1,000,000 samples per point and fixed random seeds. The code is Python 3.12 with NumPy 2.5.5 and Matplotlib 3.11.2. The model is deterministic given the seeds. The figures and tables in this draft are generated by the accompanying code; no experimental data are used.</p>
+<p><strong>Table 1. Nominal parameters used in the numerical examples.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Nominal value / range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(L\)</span></td>
+<td>short arm length</td>
+<td>30 nm</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\varepsilon\)</span></td>
+<td>fractional key-arm extension</td>
+<td>0.20 in the fixed-key case; <span class="math inline">\(\varepsilon=2g\)</span> in the fixed-<span class="math inline">\(\kappa\)</span> case</td>
+</tr>
+<tr>
+<td><span class="math inline">\(g\)</span></td>
+<td>normalized contact tolerance <span class="math inline">\(\delta/L\)</span></td>
+<td>0.04–0.30</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\delta\)</span></td>
+<td>contact tolerance</td>
+<td><span class="math inline">\(gL\)</span>; e.g. 3 nm at <span class="math inline">\(g=0.1\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\kappa\)</span></td>
+<td>key selectivity <span class="math inline">\(\varepsilon/g\)</span></td>
+<td>2 (design target)</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\sigma_\theta\)</span></td>
+<td>module angle-error standard deviation</td>
+<td>0.15 rad (8.6°)</td>
+</tr>
+<tr>
+<td><span class="math inline">\(p_{\rm no\text{-}cross}\)</span></td>
+<td>non-specific loss factor</td>
+<td>0.98 (placeholder)</td>
+</tr>
+<tr>
+<td><span class="math inline">\(T\)</span></td>
+<td>temperature</td>
+<td>300 K</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\eta\)</span></td>
+<td>viscosity</td>
+<td><span class="math inline">\(10^{-3}\)</span> Pa s</td>
+</tr>
+<tr>
+<td><span class="math inline">\(C\)</span></td>
+<td>module concentration</td>
+<td>10 nM unless stated</td>
+</tr>
+<tr>
+<td><span class="math inline">\(p\)</span></td>
+<td>field period</td>
+<td>100–1000 nm</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\delta_E\)</span></td>
+<td>threshold depth below peak</td>
+<td>0.01–0.20; nominal 0.05</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\sigma_\phi\)</span></td>
+<td>field phase error</td>
+<td>0–0.5 rad</td>
+</tr>
+<tr>
+<td><span class="math inline">\(N\)</span></td>
+<td>sites per device</td>
+<td>100 in examples</td>
+</tr>
+<tr>
+<td><span class="math inline">\(r\)</span></td>
+<td>redundant attempts per site</td>
+<td>1–7</td>
+</tr>
+<tr>
+<td><span class="math inline">\(Y_{\rm base}\)</span></td>
+<td>base yield</td>
+<td>0.9 (illustrative)</td>
+</tr>
+<tr>
+<td><span class="math inline">\(Y_{\rm module}\)</span></td>
+<td>module yield</td>
+<td>1.0 (illustrative)</td>
+</tr>
+<tr>
+<td><span class="math inline">\(N_{\rm MC}\)</span></td>
+<td>Monte Carlo samples per point</td>
+<td>1,000,000</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Results</h2>
+<h3>3.1 Symmetry breaking and key selectivity</h3>
+<p>Figure 1b shows the fraction of correctly oriented captures at fixed <span class="math inline">\(g=0.1\)</span> as a function of <span class="math inline">\(\kappa\)</span>. The correct-capture probability itself varies within about 20% across the sweep (<span class="math inline">\(9.8\times10^{-5}\)</span> to <span class="math inline">\(1.2\times10^{-4}\)</span>), with no trend larger than the statistical scatter and the change in key geometry, while the wrong-capture probability falls as <span class="math inline">\(\kappa\)</span> increases. The total capture probability <em>decreases</em> as <span class="math inline">\(\kappa\)</span> increases, because wrong-orientation channels are being closed. This is the first negative result of the design: a faster total capture rate is not evidence of a better design. At <span class="math inline">\(\kappa=0.2\)</span>, <span class="math inline">\(p_{\rm wrong}=2.16\times10^{-4}\)</span> and only 35% of captures are correct; at <span class="math inline">\(\kappa=1.0\)</span>, 31% are wrong; at <span class="math inline">\(\kappa=1.5\)</span>, about 3.6% are wrong. At <span class="math inline">\(\kappa=2\)</span>, the wrong orientation is geometrically excluded: for the present three-socket geometry, after optimizing the rigid-body translation and rotation, the minimax mismatch is <span class="math inline">\(\kappa\delta/\sqrt{3}=1.155\delta>\delta\)</span>, so <span class="math inline">\(p_{\rm wrong}=0\)</span> is not merely a sampling accident. The strict exclusion threshold is <span class="math inline">\(\kappa>\sqrt{3}\approx1.732\)</span>; the same exclusion holds at <span class="math inline">\(\kappa=3\)</span> and 5.</p>
+<figure><img src="figures/fig1_capture_geometry.png" alt="Figure" /><figcaption>Figure 1. (a) Correct-capture probability per local placement versus normalized tolerance <span class="math inline">\(g\)</span> at fixed key selectivity <span class="math inline">\(\kappa=2\)</span>; the dashed line is a guide proportional to <span class="math inline">\(g^3\)</span>. (b) Fraction of captures that are correctly oriented versus key selectivity <span class="math inline">\(\kappa\)</span> at fixed <span class="math inline">\(g=0.1\)</span>; the dashed vertical line marks the conservative design rule <span class="math inline">\(\kappa=2\)</span>.</figcaption></figure>
+<p>Table 2 gives the key-selectivity sweep. The design rule within this model is</p>
+<div class="math block">\[\kappa=\frac{\varepsilon L}{\delta}\gtrsim2. \tag{22}\]</div>
+<p>This is a statement about the idealized rigid-body model. A real socket shape, DNA compliance, or additional chemistry could make the transition sharper or broader; the rule should be calibrated, not treated as a universal constant.</p>
+<p><strong>Table 2. Key selectivity at fixed <span class="math inline">\(g=0.1\)</span> (<span class="math inline">\(L=30\)</span> nm, <span class="math inline">\(\delta=3\)</span> nm).</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(\kappa\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p_{\rm correct}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p_{\rm wrong}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p_{\rm total}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(f_{\rm correct}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;"><span class="math inline">\(1.18\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.16\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.33\times10^{-4}\)</span></td>
+<td style="text-align: right;">0.353</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;"><span class="math inline">\(1.18\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.80\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.98\times10^{-4}\)</span></td>
+<td style="text-align: right;">0.396</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;"><span class="math inline">\(1.13\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.32\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.44\times10^{-4}\)</span></td>
+<td style="text-align: right;">0.461</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;"><span class="math inline">\(1.22\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.74\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.09\times10^{-4}\)</span></td>
+<td style="text-align: right;">0.583</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;"><span class="math inline">\(1.14\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.14\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.65\times10^{-4}\)</span></td>
+<td style="text-align: right;">0.689</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;"><span class="math inline">\(1.11\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.52\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.36\times10^{-4}\)</span></td>
+<td style="text-align: right;">0.816</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;"><span class="math inline">\(1.13\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.25\times10^{-6}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.17\times10^{-4}\)</span></td>
+<td style="text-align: right;">0.964</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;"><span class="math inline">\(1.10\times10^{-4}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="math inline">\(1.10\times10^{-4}\)</span></td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;"><span class="math inline">\(1.07\times10^{-4}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="math inline">\(1.07\times10^{-4}\)</span></td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">5.0</td>
+<td style="text-align: right;"><span class="math inline">\(9.84\times10^{-5}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="math inline">\(9.84\times10^{-5}\)</span></td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Capture probability scales as <span class="math inline">\(g^3\)</span> under fixed selectivity</h3>
+<p>Figure 1a and Table 3 show the other family of designs: hold <span class="math inline">\(\kappa=2\)</span> and vary <span class="math inline">\(g\)</span>. Because <span class="math inline">\(\kappa=\varepsilon/g\)</span>, this requires <span class="math inline">\(\varepsilon=2g\)</span>; the key arm grows with tolerance. In this family the correct-capture probability follows a power law,</p>
+<div class="math block">\[p_{\rm correct}\propto g^3 \tag{23}\]</div>
+<p>over the range shown. The exponent has a simple interpretation: two positional degrees of freedom contribute <span class="math inline">\(g^2\)</span>, and the angular acceptance contributes a further factor of <span class="math inline">\(g\)</span>. Doubling the tolerance increases the correct-capture probability by roughly <span class="math inline">\(2^3=8\)</span>. The wrong-capture probability remains zero in this family because <span class="math inline">\(\kappa\)</span> is held at 2.</p>
+<p><strong>Table 3. Fixed key selectivity <span class="math inline">\(\kappa=2\)</span>: correct capture versus tolerance.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(g\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p_{\rm correct}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(f_{\rm correct}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;"><span class="math inline">\(6.99\times10^{-6}\)</span></td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;"><span class="math inline">\(2.43\times10^{-5}\)</span></td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;"><span class="math inline">\(5.78\times10^{-5}\)</span></td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;"><span class="math inline">\(1.06\times10^{-4}\)</span></td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;"><span class="math inline">\(3.50\times10^{-4}\)</span></td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;"><span class="math inline">\(8.21\times10^{-4}\)</span></td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;"><span class="math inline">\(1.54\times10^{-3}\)</span></td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;"><span class="math inline">\(2.60\times10^{-3}\)</span></td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+<p>The practical consequence is that a modest increase in allowed contact error can buy an order of magnitude in capture rate, but only if the key arm is lengthened to preserve <span class="math inline">\(\kappa\)</span>. That lengthening is a manufacturing and packing cost, not a free lunch.</p>
+<h3>3.3 Fixed key length exposes the tolerance–selectivity trade-off</h3>
+<p>The fixed-<span class="math inline">\(\kappa\)</span> family answers "how long must the key be to tolerate this error?" The complementary question is "if the key cannot be made longer, how much tolerance can be allowed?" Figure 2 and Table 4 fix <span class="math inline">\(\varepsilon=0.20\)</span> and vary <span class="math inline">\(g\)</span>; now <span class="math inline">\(\kappa=0.20/g\)</span> decreases, and wrong captures appear. At <span class="math inline">\(g=0.15\)</span> about 10% of captures are wrong; at <span class="math inline">\(g=0.20\)</span> about 32%; at <span class="math inline">\(g=0.30\)</span> about 51%. The total capture probability increases with <span class="math inline">\(g\)</span>, but the fraction that is correct falls. This is the central trade-off of the architecture: <em>high tolerance without a correspondingly long key sacrifices orientation fidelity</em>.</p>
+<figure><img src="figures/fig6_fixed_eps.png" alt="Figure" /><figcaption>Figure 2. Fixed key length <span class="math inline">\(\varepsilon=0.20\)</span>: correct and total capture probabilities versus <span class="math inline">\(g\)</span> (left), and fraction of correctly oriented captures (right). The dashed line marks the point at which <span class="math inline">\(\kappa=2\)</span> (<span class="math inline">\(g=0.10\)</span>).</figcaption></figure>
+<p><strong>Table 4. Fixed key length <span class="math inline">\(\varepsilon=0.20\)</span>: tolerance vs selectivity.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(g\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p_{\rm correct}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p_{\rm wrong}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(f_{\rm correct}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;"><span class="math inline">\(6.94\times10^{-6}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;"><span class="math inline">\(2.39\times10^{-5}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;"><span class="math inline">\(5.65\times10^{-5}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;"><span class="math inline">\(1.08\times10^{-4}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;"><span class="math inline">\(3.56\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.84\times10^{-5}\)</span></td>
+<td style="text-align: right;">0.903</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;"><span class="math inline">\(8.72\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.09\times10^{-4}\)</span></td>
+<td style="text-align: right;">0.681</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;"><span class="math inline">\(1.72\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.37\times10^{-3}\)</span></td>
+<td style="text-align: right;">0.557</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;"><span class="math inline">\(2.97\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.06\times10^{-3}\)</span></td>
+<td style="text-align: right;">0.493</td>
+</tr>
+</tbody>
+</table>
+<p>The two families should be reported together. The fixed-<span class="math inline">\(\kappa\)</span> family says what key length is needed for a target tolerance; the fixed-<span class="math inline">\(\varepsilon\)</span> family says what goes wrong if the key length is held fixed. A paper that reports only the first would overstate the benefit of tolerance; a paper that reports only the second would understate what a longer key can buy.</p>
+<h3>3.4 Capture times and per-site success</h3>
+<p>Table 5 and Figure 3 convert the geometric probabilities into times and per-site success probabilities using Equations (5)–(10). At 10 nM, <span class="math inline">\(k_{\rm enc}C\approx49.9\)</span> s<span class="math inline">\(^{-1}\)</span> per site. The correct capture rate is far smaller because <span class="math inline">\(p_{\rm correct}\)</span> is only <span class="math inline">\(10^{-6}\)</span>–<span class="math inline">\(10^{-3}\)</span> and <span class="math inline">\(p_{\rm angle}\)</span> is below 1. The resulting <span class="math inline">\(t_{95}\)</span> values are nevertheless in the minute-to-hour range, not the second range, because the rare correct event is the bottleneck. Figure 3a plots <span class="math inline">\(q(g)\)</span> for several capture times at 10 nM; Figure 3b converts <span class="math inline">\(q\)</span> into an illustrative device yield for <span class="math inline">\(N=100\)</span>.</p>
+<figure><img src="figures/fig5_time_tolerance.png" alt="Figure" /><figcaption>Figure 3. (a) Per-site probability <span class="math inline">\(q\)</span> of a clean capture by time <span class="math inline">\(t\)</span> versus normalized tolerance <span class="math inline">\(g\)</span> at 10 nM for several capture times (60–3600 s). (b) Device yield versus <span class="math inline">\(g\)</span> for <span class="math inline">\(N=100\)</span> at the same times (illustrative <span class="math inline">\(Y_{\rm base}=0.9\)</span>, <span class="math inline">\(Y_{\rm module}=1\)</span>).</figcaption></figure>
+<p><strong>Table 5. Capture kinetics at 10 nM (<span class="math inline">\(L=30\)</span> nm, <span class="math inline">\(\sigma_\theta=0.15\)</span> rad, <span class="math inline">\(\kappa=2\)</span>, <span class="math inline">\(p_{\rm no\text{-}cross}=0.98\)</span>).</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(g\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p_{\rm correct}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(g_\theta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p_{\rm angle}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(t_{95}\)</span> (10 nM)</th>
+<th style="text-align: right;"><span class="math inline">\(q(300\ {\rm s})\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(q(600\ {\rm s})\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(q(1200\ {\rm s})\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;"><span class="math inline">\(6.99\times10^{-6}\)</span></td>
+<td style="text-align: right;">0.0370</td>
+<td style="text-align: right;">0.195</td>
+<td style="text-align: right;">12.5 h</td>
+<td style="text-align: right;">0.0198</td>
+<td style="text-align: right;">0.0392</td>
+<td style="text-align: right;">0.0769</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;"><span class="math inline">\(2.43\times10^{-5}\)</span></td>
+<td style="text-align: right;">0.0536</td>
+<td style="text-align: right;">0.279</td>
+<td style="text-align: right;">2.51 h</td>
+<td style="text-align: right;">0.0948</td>
+<td style="text-align: right;">0.181</td>
+<td style="text-align: right;">0.329</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;"><span class="math inline">\(5.78\times10^{-5}\)</span></td>
+<td style="text-align: right;">0.0690</td>
+<td style="text-align: right;">0.354</td>
+<td style="text-align: right;">49.9 min</td>
+<td style="text-align: right;">0.259</td>
+<td style="text-align: right;">0.452</td>
+<td style="text-align: right;">0.699</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;"><span class="math inline">\(1.06\times10^{-4}\)</span></td>
+<td style="text-align: right;">0.0833</td>
+<td style="text-align: right;">0.421</td>
+<td style="text-align: right;">22.8 min</td>
+<td style="text-align: right;">0.481</td>
+<td style="text-align: right;">0.731</td>
+<td style="text-align: right;">0.928</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;"><span class="math inline">\(3.50\times10^{-4}\)</span></td>
+<td style="text-align: right;">0.1154</td>
+<td style="text-align: right;">0.558</td>
+<td style="text-align: right;">5.23 min</td>
+<td style="text-align: right;">0.943</td>
+<td style="text-align: right;">0.997</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;"><span class="math inline">\(8.21\times10^{-4}\)</span></td>
+<td style="text-align: right;">0.1429</td>
+<td style="text-align: right;">0.659</td>
+<td style="text-align: right;">1.89 min</td>
+<td style="text-align: right;">0.99964</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;"><span class="math inline">\(1.54\times10^{-3}\)</span></td>
+<td style="text-align: right;">0.1667</td>
+<td style="text-align: right;">0.733</td>
+<td style="text-align: right;">0.907 min</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;"><span class="math inline">\(2.60\times10^{-3}\)</span></td>
+<td style="text-align: right;">0.1875</td>
+<td style="text-align: right;">0.789</td>
+<td style="text-align: right;">0.499 min</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+<p>Two interpretations matter. First, concentration can be traded for time: at <span class="math inline">\(g=0.2\)</span>, <span class="math inline">\(t_{95}\)</span> is 18.9 min at 1 nM, 1.89 min at 10 nM, and 11.3 s at 100 nM. Second, <span class="math inline">\(t_{95}\)</span> is a <em>per-site</em> quantity. In a device with <span class="math inline">\(N\)</span> sites, all sites capture in parallel from the same bath, but the probability that all sites are clean at a fixed time is <span class="math inline">\(q(t)^N\)</span>, not <span class="math inline">\(q(t)\)</span>. The per-site <span class="math inline">\(t_{95}\)</span> is therefore not the device completion time.</p>
+<h3>3.5 Field period, activation width, and phase tolerance</h3>
+<p>Figure 4 and Table 6 summarize the field model. At <span class="math inline">\(p=100\)</span> nm and <span class="math inline">\(\delta_E=0.05\)</span>, the activated width is <span class="math inline">\(w=10.1\)</span> nm. The one-dimensional field gives a line density <span class="math inline">\(1/p=10^5\)</span> cm<span class="math inline">\(^{-1}\)</span>; with an additional orthogonal period, the 2D-extrapolated areal density is <span class="math inline">\(1.0\times10^{10}\)</span> cm<span class="math inline">\(^{-2}\)</span>. At <span class="math inline">\(p=500\)</span> nm the width is 50.5 nm, the line density is <span class="math inline">\(2.0\times10^4\)</span> cm<span class="math inline">\(^{-1}\)</span>, and the 2D extrapolation is <span class="math inline">\(4.0\times10^{8}\)</span> cm<span class="math inline">\(^{-2}\)</span>. The phase-error condition for a 1σ shift smaller than the full width is <span class="math inline">\(\sigma_\phi<2\arccos(1-\delta_E)=0.635\)</span> rad; requiring a 1σ shift smaller than half the width gives <span class="math inline">\(\sigma_\phi<0.317\)</span> rad. This condition is independent of <span class="math inline">\(p\)</span> because both <span class="math inline">\(\Delta x\)</span> and <span class="math inline">\(w\)</span> scale linearly with <span class="math inline">\(p\)</span>.</p>
+<figure><img src="figures/fig2_field_threshold.png" alt="Figure" /><figcaption>Figure 4. (a) Activated width <span class="math inline">\(w\)</span> versus field period <span class="math inline">\(p\)</span> for several threshold depths <span class="math inline">\(\delta_E\)</span>. (b) Position error normalized by the activated linewidth, <span class="math inline">\(\Delta x/w\)</span>, versus phase error <span class="math inline">\(\sigma_\phi\)</span> for <span class="math inline">\(p=100\)</span> nm and <span class="math inline">\(\delta_E=0.01,0.05,0.2\)</span>.</figcaption></figure>
+<p><strong>Table 6. Field-addressing examples (<span class="math inline">\(\delta_E=0.05\)</span>). The line density is <span class="math inline">\(1/p\)</span>; the areal density <span class="math inline">\(1/p^2\)</span> is a 2D extrapolation with a second orthogonal period.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(p\)</span> (nm)</th>
+<th style="text-align: right;">free-space <span class="math inline">\(\lambda=2p\)</span> (nm)</th>
+<th style="text-align: right;"><span class="math inline">\(w\)</span> (nm)</th>
+<th style="text-align: right;"><span class="math inline">\(1/p\)</span> (cm<span class="math inline">\(^{-1}\)</span>)</th>
+<th style="text-align: right;"><span class="math inline">\(1/p^2\)</span> (cm<span class="math inline">\(^{-2}\)</span>, 2D extrap.)</th>
+<th style="text-align: right;"><span class="math inline">\(G_{\max}/E_a\)</span> (nm<span class="math inline">\(^{-1}\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">10.1</td>
+<td style="text-align: right;"><span class="math inline">\(1.0\times10^{5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.0\times10^{10}\)</span></td>
+<td style="text-align: right;">0.0628</td>
+</tr>
+<tr>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">50.5</td>
+<td style="text-align: right;"><span class="math inline">\(2.0\times10^{4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.0\times10^{8}\)</span></td>
+<td style="text-align: right;">0.0126</td>
+</tr>
+<tr>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">101.1</td>
+<td style="text-align: right;"><span class="math inline">\(1.0\times10^{4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.0\times10^{8}\)</span></td>
+<td style="text-align: right;">0.00628</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="figures/fig4_wavelength_density.png" alt="Figure" /><figcaption>Figure 5. (a) 2D-extrapolated areal address density <span class="math inline">\(1/p^2\)</span> versus field period. (b) Normalized maximum gradient versus period. The top axis in (a) gives the free-space wavelength for <span class="math inline">\(n=1\)</span>.</figcaption></figure>
+<p>Figure 5 summarizes the period dependence of address density and maximum gradient. The key negative result is that longer wavelength is not "more precise." A longer period gives a larger activation width and a lower address density; it does not give a smaller feature. The 100 nm-period example gives an activation width of about 10 nm, but the <em>pitch</em> is 100 nm, not 10 nm. The 2D-extrapolated areal density at a 100 nm period is 10<span class="math inline">\(^{10}\)</span> cm<span class="math inline">\(^{-2}\)</span>; a 10 nm pitch would require 10<span class="math inline">\(^{12}\)</span> cm<span class="math inline">\(^{-2}\)</span>. The model therefore does not reach the pitch scale that motivates advanced lithography, and the paper does not claim it does.</p>
+<p>The 200 nm wavelength in Table 6 is a free-space mapping for <span class="math inline">\(n=1\)</span> and corresponds to <span class="math inline">\(p=100\)</span> nm; the period is 100 nm, not 200 nm. It is not a statement that 200 nm light is safe for DNA. If the second gate requires direct absorption by DNA, a longer wavelength or a two-photon process would be needed, and the corresponding period would be larger and the density lower. The scaling equations remain valid; the chemistry must be chosen separately.</p>
+<h3>3.6 Yield, redundancy, and the base-cost problem</h3>
+<p>Figure 6 and Table 7 show the yield consequences. With <span class="math inline">\(Y_{\rm base}=0.9\)</span> and <span class="math inline">\(Y_{\rm module}=1\)</span> as illustrative values, a device with <span class="math inline">\(N=100\)</span> sites and <span class="math inline">\(g=0.20\)</span> at <span class="math inline">\(t=60\)</span> s has <span class="math inline">\(q=0.7955\)</span> and <span class="math inline">\(Y\approx1.0\times10^{-10}\)</span>. Increasing the capture time to 300 s raises <span class="math inline">\(q\)</span> to 0.99964 and <span class="math inline">\(Y\)</span> to about 0.87. At <span class="math inline">\(g=0.30\)</span> and 60 s, <span class="math inline">\(q=0.9975\)</span> and <span class="math inline">\(Y\approx0.70\)</span>. Redundancy can also rescue a low <span class="math inline">\(q\)</span>: at <span class="math inline">\(q=0.7955\)</span>, <span class="math inline">\(r=3\)</span> gives <span class="math inline">\(Q_3\approx0.9914\)</span> and <span class="math inline">\(Y\approx0.38\)</span>, but at the cost of three times the modules and process steps. The yield is exponentially sensitive to <span class="math inline">\(N\)</span>; a per-site success of 0.99 is not enough for 100 sites without redundancy.</p>
+<figure><img src="figures/fig3_yield_redundancy.png" alt="Figure" /><figcaption>Figure 6. (a) Device yield versus number of sites <span class="math inline">\(N\)</span> for three per-site success probabilities taken from the model at 60 s and 10 nM. (b) Yield at <span class="math inline">\(N=100\)</span> versus redundant attempts per site <span class="math inline">\(r\)</span> for the same <span class="math inline">\(q\)</span> values.</figcaption></figure>
+<p><strong>Table 7. Yield and redundancy at <span class="math inline">\(N=100\)</span> (<span class="math inline">\(Y_{\rm base}=0.9\)</span>, <span class="math inline">\(Y_{\rm module}=1\)</span>, illustrative).</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(g\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(q(60\ {\rm s})\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(Y\)</span> (<span class="math inline">\(r=1\)</span>)</th>
+<th style="text-align: right;"><span class="math inline">\(Y\)</span> (<span class="math inline">\(r=2\)</span>)</th>
+<th style="text-align: right;"><span class="math inline">\(Y\)</span> (<span class="math inline">\(r=3\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.7955</td>
+<td style="text-align: right;"><span class="math inline">\(1.0\times10^{-10}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.3\times10^{-2}\)</span></td>
+<td style="text-align: right;">0.381</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.9633</td>
+<td style="text-align: right;"><span class="math inline">\(2.1\times10^{-2}\)</span></td>
+<td style="text-align: right;">0.786</td>
+<td style="text-align: right;">0.896</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.9975</td>
+<td style="text-align: right;">0.703</td>
+<td style="text-align: right;">0.899</td>
+<td style="text-align: right;">0.900</td>
+</tr>
+</tbody>
+</table>
+<p>The base itself is a fabrication problem, not a free component. A base array with a 100 nm period and one address per period has <span class="math inline">\(10^{10}\)</span> addresses per cm<span class="math inline">\(^2\)</span>; making that array, and making it with acceptable yield, is a separate challenge. The model treats <span class="math inline">\(Y_{\rm base}\)</span> and <span class="math inline">\(C_{\rm base}\)</span> as parameters. It does not model how the base is made, how it is aligned to the field pattern, or how its defects correlate across sites. If the base is a large DNA origami array, its own assembly yield may dominate the device yield; if it is a lithographic template, its cost and defect density must be included. The three cost cases in Equations (19)–(21) make this explicit. "The base is reusable" is not a cost argument unless the base is a physical master that is replicated; if every device carries its own base, the base cost is paid every time.</p>
+<h2>4. Discussion</h2>
+<h3>4.1 Design rules</h3>
+<p>The model supports the following design rules, all conditional on its assumptions:</p>
+<ol>
+<li><strong>Break the symmetry deliberately.</strong> A strictly C3-symmetric module cannot label its three arms. A key arm on the module and a matching key socket on the base are the minimal symmetry-breaking pair. An asymmetric base alone is not enough if the arms are identical.</li>
+<li><strong>Choose <span class="math inline">\(\kappa\gtrsim2\)</span> for orientation fidelity.</strong> For this three-socket geometry, the wrong orientation is minimax-excluded for <span class="math inline">\(\kappa>\sqrt{3}\)</span>; at <span class="math inline">\(\kappa=2\)</span> the optimized residual is <span class="math inline">\(1.155\delta\)</span>, and no wrong captures appear in 1,000,000 samples. At <span class="math inline">\(\kappa=1.5\)</span> about 3.6% of captures are wrong; at <span class="math inline">\(\kappa=1\)</span> about a third. Real shapes and chemistry may shift this threshold.</li>
+<li><strong>Budget the key arm with tolerance.</strong> For fixed <span class="math inline">\(\kappa=2\)</span>, <span class="math inline">\(p_{\rm correct}\propto g^3\)</span> and <span class="math inline">\(\varepsilon=2g\)</span>. A higher tolerance is not free: it requires a longer key arm. If the key cannot be lengthened, the fixed-<span class="math inline">\(\varepsilon\)</span> curve shows the loss of orientation fidelity.</li>
+<li><strong>Treat angle error as a multiplicative loss.</strong> The factor <span class="math inline">\(p_{\rm angle}={\rm erf}(g_\theta/\sqrt2\sigma_\theta)\)</span> with <span class="math inline">\(g_\theta=g/(1+\varepsilon)\)</span> is a first approximation. For <span class="math inline">\(\sigma_\theta=0.15\)</span> rad, <span class="math inline">\(g=0.2\)</span> gives <span class="math inline">\(g_\theta=0.143\)</span> and <span class="math inline">\(p_{\rm angle}=0.659\)</span>; <span class="math inline">\(g=0.3\)</span> gives <span class="math inline">\(g_\theta=0.188\)</span> and <span class="math inline">\(p_{\rm angle}=0.789\)</span>. A rough target is <span class="math inline">\(g_\theta\gtrsim2\sigma_\theta\)</span>.</li>
+<li><strong>Do not confuse capture speed with fidelity.</strong> Lower <span class="math inline">\(\kappa\)</span> increases the total capture probability by opening wrong channels. A design optimized for total rate can be dominated by wrong orientations.</li>
+<li><strong>Transport is fast; selectivity is slow.</strong> At 10 nM, the encounter rate is about 49.9 s<span class="math inline">\(^{-1}\)</span> per site. The minute-to-hour capture times come from the small correct-capture probability, not from diffusion to the target. Brownian motion is a parallel transporter, not the main bottleneck.</li>
+<li><strong>Field period trades width against density.</strong> <span class="math inline">\(w\approx(p/\pi)\sqrt{2\delta_E}\)</span> and the 2D-extrapolated areal address density is <span class="math inline">\(\rho=1/p^2\)</span>. A 100 nm period gives a 10 nm activation width and <span class="math inline">\(10^{10}\)</span> cm<span class="math inline">\(^{-2}\)</span>; a 500 nm period gives 50 nm and <span class="math inline">\(4\times10^{8}\)</span> cm<span class="math inline">\(^{-2}\)</span>. The 100 nm case is not a 10 nm pitch. Phase tolerance is set by <span class="math inline">\(\delta_E\)</span>, not by <span class="math inline">\(p\)</span> for the 1σ condition.</li>
+<li><strong>Use a peak-referenced threshold, not a gradient threshold.</strong> The maximum gradient is <span class="math inline">\(2\pi E_a/p\)</span>; longer periods make a fixed gradient threshold weaker. A threshold referenced to the peak–valley contrast depends on <span class="math inline">\(\delta_E\)</span> instead.</li>
+<li><strong>Yield is exponential in <span class="math inline">\(N\)</span>, not linear in <span class="math inline">\(q\)</span>.</strong> At <span class="math inline">\(N=100\)</span>, a per-site success of 0.99 still leaves only a modest device yield; redundancy or longer capture time is required. Redundancy multiplies module use and process steps.</li>
+<li><strong>Keep the cost categories separate.</strong> A per-device base, a physical master that is replicated, and a design-only reuse are three different cost models. Do not claim "reusable" without specifying which one.</li>
+<li><strong>Do not equate 200 nm with DNA safety.</strong> The 200 nm number is a field-wavelength example. Direct DNA photochemistry in the deep UV would require a different trigger chemistry and probably a longer wavelength or two-photon scheme.</li>
+<li><strong>The model is a design-space tool, not a device demonstration.</strong> Its numbers are hypotheses to be tested; its value is in the trade-offs and negative results.</li>
+</ol>
+<h3>4.2 Falsifiable predictions</h3>
+<p>The model makes predictions that can be tested with single-site experiments before a full device is built:</p>
+<ul>
+<li><strong>Scaling of correct capture with tolerance.</strong> At fixed <span class="math inline">\(\kappa=2\)</span>, measure <span class="math inline">\(p_{\rm correct}\)</span> as a function of <span class="math inline">\(g=\delta/L\)</span> over the range 0.04–0.20. The model predicts <span class="math inline">\(p_{\rm correct}\propto g^3\)</span> (with the caveat that the key arm must lengthen as <span class="math inline">\(\varepsilon=2g\)</span>).</li>
+<li><strong>Selectivity transition.</strong> At fixed <span class="math inline">\(g=0.1\)</span>, measure the fraction of correctly oriented captures as a function of <span class="math inline">\(\kappa=\varepsilon L/\delta\)</span>. The model predicts a transition near <span class="math inline">\(\kappa\approx2\)</span>, from substantial wrong orientation below 2 to negligible wrong orientation above 2.</li>
+<li><strong>Capture-time scaling.</strong> Measure <span class="math inline">\(t_{95}\)</span> versus concentration and tolerance at a fixed module geometry. The model predicts the minute-to-hour range at 10 nM and the approximate <span class="math inline">\(1/C\)</span> scaling of capture time.</li>
+<li><strong>Field-width scaling.</strong> Measure the activated width <span class="math inline">\(w\)</span> versus period <span class="math inline">\(p\)</span> and threshold depth <span class="math inline">\(\delta_E\)</span>. The model predicts <span class="math inline">\(w\propto p\sqrt{\delta_E}\)</span> for small <span class="math inline">\(\delta_E\)</span>.</li>
+<li><strong>Phase-error shift.</strong> Measure the position shift of an activated feature versus phase error. The model predicts <span class="math inline">\(\Delta x=p\sigma_\phi/(2\pi)\)</span>.</li>
+</ul>
+<p>A falsification of any of these scalings would require changing the geometric or kinetic part of the model, not merely refitting a single parameter. In particular, if the measured <span class="math inline">\(p_{\rm correct}\)</span> does not scale as <span class="math inline">\(g^3\)</span>, the rigid-body capture model is wrong; if the selectivity transition is much broader than predicted, the single-key geometry is insufficient and additional shape or chemical selectivity is needed. This is the sense in which the model is testable without a full device.</p>
+<h3>4.3 Relation to existing work</h3>
+<p>The ingredients of the architecture are not new. DNA origami provides programmable geometry and addressability [9], and applications now range from nanostructures to functional materials and devices [8]. Dynamic DNA systems respond to electric, magnetic, optical, and chemical inputs [2,7], and field-controlled assembly on surfaces has been demonstrated [4]. The manufacturing literature is explicit about the cost and yield challenges of large DNA origami [1,3]; microfluidic and process integration are being explored as routes to scalability [3]. Simulation and modeling also have established practices and tools [5,6]. Our contribution is not to claim that any of these ingredients is new, but to couple them in a minimal design-space model that makes the trade-offs explicit. In particular, the negative results—C3 symmetry is insufficient, total capture rate can be misleading, fixed key length limits tolerance, and the base is not free—are the parts most likely to be useful before experimental effort is committed.</p>
+<p>The model also differs from a device paper in what it claims. It does not claim a new lithographic resolution, a new self-assembly mechanism, or a complete chemical implementation. It claims that, under a small set of explicit assumptions, the architecture has a computable design window and a set of testable predictions. That is a narrower claim, but it is one that a pre-experimental study can support.</p>
+<h3>4.4 Limitations and future work</h3>
+<p>The model has ten limitations that should be read as part of the result:</p>
+<ol>
+<li><strong>No experimental data.</strong> All numbers are model outputs. No claim of feasibility, yield, or manufacturability is made.</li>
+<li><strong>No atomistic or coarse-grained DNA simulation.</strong> The module is a rigid body. DNA bending, base stacking, ionic effects, and folding paths are absent. The model is a design-space model at the geometric and kinetic level, not a molecular simulation.</li>
+<li><strong>No chemical gate kinetics.</strong> The first and second gates are treated as ideal binary switches. Protecting-group efficiency, reaction rates, side reactions, and DNA damage are not modeled.</li>
+<li><strong>No hydrodynamics or surface effects.</strong> The capture model uses a Smoluchowski encounter rate and assumes a dilute, well-mixed bath. Flow, depletion, surface blocking, non-specific adsorption, and crowding are absent. The value <span class="math inline">\(p_{\rm no\text{-}cross}=0.98\)</span> is a placeholder.</li>
+<li><strong>The geometry is highly simplified.</strong> The module is a planar rigid three-arm star, the sockets are points, and only cyclic orientations are considered. Real socket shapes, compliance, and three-dimensional orientations would change the capture probabilities.</li>
+<li><strong>The angle-error factor is factorized.</strong> <span class="math inline">\(p_{\rm angle}\)</span> multiplies an ideal-shape Monte Carlo; shape error and orientation are not sampled jointly. This may over- or underestimate the loss. A joint Monte Carlo is a natural next step.</li>
+<li><strong>The field model is one-dimensional and global.</strong> It assumes a sinusoidal field, a single threshold, and an infinite plane. The field activates all peaks in parallel; it does not provide random-access addressing of one site at a time. Near-fields, polarization, detector point-spread functions, non-sinusoidal waveforms, nonlinear threshold materials, thermal effects, and finite field uniformity are not modeled.</li>
+<li><strong>The yield model assumes independent sites.</strong> It does not include spatial correlations, base defects, field non-uniformity, or batch-to-batch variation. The values <span class="math inline">\(Y_{\rm base}=0.9\)</span> and <span class="math inline">\(Y_{\rm module}=1\)</span> are illustrative, not calibrated.</li>
+<li><strong>The cost model has no numbers.</strong> It provides bookkeeping categories, not a cost estimate. The base array may dominate the cost and is not modeled.</li>
+<li><strong>There is only one module type.</strong> Multi-type assembly would require orthogonal activation and connection chemistries. That is deliberately outside the scope of this paper; it would reintroduce the manufacturing burden that the single-type design tries to avoid.</li>
+</ol>
+<p>Future work should proceed in the order of the falsifiable predictions: first, a single-site experiment with a rigid module and an asymmetric base to measure <span class="math inline">\(p_{\rm correct}(g)\)</span> and <span class="math inline">\(f_{\rm correct}(\kappa)\)</span>; second, a field-width and phase-error experiment; third, a joint shape-error Monte Carlo and a more realistic socket geometry; fourth, a base-fabrication and cost study. Only after those steps would a multi-site device and a multi-type extension be meaningful. A full atomistic or coarse-grained simulation could be used to refine the module geometry, but it would not replace the need for single-site capture measurements.</p>
+<h2>5. Conclusion</h2>
+<p>We analyzed a minimal dual-gated passive scaffold in which a single-type three-arm module carries a geometric key, an asymmetric base selects orientation, a global first gate releases the anchor, and a thresholded field opens the connection gate. The model is deliberately small: rigid geometry, diffusion-limited capture, a one-dimensional field, and independent-site yield. Within those assumptions, several results stand out. A strictly C3-symmetric module cannot orient; the minimal choice is a key arm and matching socket. The correct-capture probability per local placement scales approximately as <span class="math inline">\(g^3\)</span> at fixed key selectivity <span class="math inline">\(\kappa=2\)</span>, but maintaining <span class="math inline">\(\kappa=2\)</span> requires a longer key arm as tolerance grows. Fixing the key length instead exposes a tolerance–selectivity trade-off: higher <span class="math inline">\(g\)</span> increases total capture but lowers the correct fraction. At 10 nM, per-site capture times range from hours to minutes over the accessible tolerance range; transport is not the bottleneck. A field period <span class="math inline">\(p\)</span> gives an activation width <span class="math inline">\(w\approx(p/\pi)\sqrt{2\delta_E}\)</span> and a 2D-extrapolated areal address density <span class="math inline">\(1/p^2\)</span>; longer wavelength is coarser and sparser, not more precise, and the 100 nm-period case is not a 10 nm pitch. Yield is exponential in the number of sites and requires either high per-site success or redundancy. The base is not free: design reuse, physical master reuse, and per-device base cost are different problems.</p>
+<p>These results are not a claim of a working device. They are a design-space analysis and a set of falsifiable predictions. The most useful next step is a single-site capture experiment, not a larger simulation. If the predicted scalings hold, the architecture deserves a fuller study; if they fail, the model should be changed rather than fitted. That is the standard this preprint asks to be judged by.</p>
+<h2>6. Code, data, and reproducibility</h2>
+<ul>
+<li><strong>Code:</strong> <code>model.py</code> (geometry, capture kinetics, field model, yield, figures); <code>make_fig0_architecture.py</code> (Scheme 1).</li>
+<li><strong>Run:</strong> <code>python model.py --n 1000000</code> with Python 3.12.14, NumPy 2.5.5, Matplotlib 3.11.2.</li>
+<li><strong>Tables:</strong> <code>results/capture_geometry.csv</code>, <code>results/key_selectivity.csv</code>, <code>results/fixed_eps_tradeoff.csv</code>, <code>results/design_window.csv</code>, <code>results/design_window_time.csv</code>.</li>
+<li><strong>Figures:</strong> Scheme 1 = <code>figures/fig0_architecture.png</code>; Fig. 1 = <code>figures/fig1_capture_geometry.png</code>; Fig. 2 = <code>figures/fig6_fixed_eps.png</code>; Fig. 3 = <code>figures/fig5_time_tolerance.png</code>; Fig. 4 = <code>figures/fig2_field_threshold.png</code>; Fig. 5 = <code>figures/fig4_wavelength_density.png</code>; Fig. 6 = <code>figures/fig3_yield_redundancy.png</code>.</li>
+<li><strong>Reproducibility:</strong> all Monte Carlo points use fixed seeds; the exact seed values are in <code>model.py</code>. The smallest correct-capture count is about 900 and the rarest wrong-capture count is 89; the quoted smaller probabilities should be read as a few percent, not to the last digit.</li>
+</ul>
+<p>A version of this draft and the code will be deposited on a preprint server and archived with a DOI. The current file is a working draft; it is not peer reviewed.</p>
+<h2>7. Declarations</h2>
+<p><strong>Author contributions.</strong> The author conceived the study, checked the model and results, and is responsible for the content. AI assistance is disclosed below.</p>
+<p><strong>Competing interests.</strong> None declared.</p>
+<p><strong>Funding.</strong> None.</p>
+<p><strong>License.</strong> CC BY 4.0.</p>
+<p><strong>AI-use statement.</strong> An AI assistant was used for code generation, numerical checks, figure generation, and language editing. The author reviewed the outputs and is responsible for the final content. The model, assumptions, and limitations are stated explicitly so that readers can judge them independently.</p>
+<p><strong>Acknowledgments.</strong> The author used an AI assistant (DeepSeek) for drafting, calculations, code, and language editing. The author is responsible for all content.</p>
+<h2>8. References</h2>
+<p>[1] A. K. Yadav, D. Verma, D. Bhatia. From Blueprint to Breakthrough: How Far Can We Fold DNA Origami for Nano-Enabled Technologies? <em>JACS Au</em> <strong>2026</strong>, <em>6</em>, 3572–3604. DOI: 10.1021/jacsau.5c01315.</p>
+<p>[2] D. Duke, S. Sterling, T. Teng, A. Altunina, I. V. Martynenko, Y. Ke, C. E. Castro, G. Arya. Dynamic DNA superstructures with emergent functions. <em>Nanoscale Horizons</em> <strong>2025</strong>, <em>10</em>, 2828–2840. DOI: 10.1039/D5NH00436E.</p>
+<p>[3] A. Shah, A. Nayak, G. Ramirez-Alvarado, G. Sun, D. Mathur, S. Sensale. From bench to chip: microfluidic integration for scalable DNA origami manufacturing and actuation. <em>Nanotechnology</em> <strong>2026</strong>, <em>37</em>, 332001. DOI: 10.1088/1361-6528/ae93be.</p>
+<p>[4] A. Omoboye, B. K. Pothineni, G. Grundmeier, Z. She, A. Keller. Surface potential-dependent assembly of DNA origami lattices at SiO<span class="math inline">\(_2\)</span> surfaces. <em>RSC Applied Interfaces</em> <strong>2025</strong>, <em>2</em>, 1424–1434. DOI: 10.1039/D5LF00169B.</p>
+<p>[5] S. Haggenmueller, M. Matthies, M. Sample, P. Šulc. How We Simulate DNA Origami. <em>Small Methods</em> <strong>2025</strong>, <em>9</em>, e2401526. DOI: 10.1002/smtd.202401526.</p>
+<p>[6] C. Chipot, J. Gao, B. Roux, A. A. Hassanali, B. Kirchner, J.-E. Shea. Good Practices for Simulation Studies Published in The Journal of Physical Chemistry B. <em>J. Phys. Chem. B</em> <strong>2026</strong>, <em>130</em>, 6021–6023. DOI: 10.1021/acs.jpcb.6c02914.</p>
+<p>[7] R. Li, A. S. Madhvacharyula, Y. Du, H. K. Adepu, J. H. Choi. Mechanics of dynamic and deformable DNA nanostructures. <em>Chemical Science</em> <strong>2023</strong>, <em>14</em>, 8018–8046. DOI: 10.1039/D3SC01793A.</p>
+<p>[8] L. Xiao, X. Hu, Z. Zhou, X. Xie, S. Huang, M. Ji, A. Xu, Y. Tian. Diverse applications of DNA origami as a cross-disciplinary tool. <em>Nanoscale</em> <strong>2025</strong>, <em>17</em>, 10411–10432. DOI: 10.1039/D4NR04490H.</p>
+<p>[9] P. W. K. Rothemund. Folding DNA to create nanoscale shapes and patterns. <em>Nature</em> <strong>2006</strong>, <em>440</em>, 297–302. DOI: 10.1038/nature04586.</p>
+<p>[10] H. C. Berg. <em>Random Walks in Biology</em>. Princeton University Press, 1993.</p>
+<p>[11] S. Zhou, Y. Wang, D. He, N. Cui, Z. Wei, D. Ye, W. Fang, S. Jia. Suppression of Aggregation Enhances Placement Fidelity of Asymmetrical Right Triangle DNA Origami. <em>JACS Au</em> <strong>2026</strong>, <em>6</em>, 3414–3421. DOI: 10.1021/jacsau.6c00423.</p>
+<p>[12] A. V. Shnitko et al. DNA Self-Assembly on Lithographic Patterns: Fabrication Methods. <em>Small Methods</em> <strong>2026</strong>, <em>10</em>, e01709. DOI: 10.1002/smtd.202501709.</p>
+<p>[13] T. Gerling, K. F. Wagenbauer, A. M. Neuner, H. Dietz. Dynamic DNA devices and assemblies formed by shape-complementary, non-base pairing 3D components. <em>Science</em> <strong>2015</strong>, <em>347</em>, 1446–1452. DOI: 10.1126/science.aaa5372.</p>
+<p>[14] R. Saha, D. Hayakawa, T. E. Videbæk, M. Price, W.-S. Wei, J. Pombo, D. Duke, G. Arya, G. M. Grason, W. B. Rogers, S. Fraden. Modular programming of interaction and geometric specificity enables assembly of complex DNA origami nanostructures. <em>Nature Communications</em> <strong>2025</strong>, <em>16</em>, 11392. DOI: 10.1038/s41467-025-66195-9.</p>
+<p>[15] A.-K. Pumm et al. A DNA origami rotary ratchet motor. <em>Nature</em> <strong>2022</strong>, <em>607</em>, 492–498. DOI: 10.1038/s41586-022-04910-y.</p>
+<p>[16] M. C. Hübl, T. E. Videbæk, D. Hayakawa, W. B. Rogers, C. P. Goodrich. A polyhedral structure controls programmable self-assembly. <em>Nature Physics</em> <strong>2026</strong>, <em>22</em>, 294–301. DOI: 10.1038/s41567-025-03120-3.</p>
+<p>[17] F. Praetorius, B. Kick, K. L. Behler, M. N. Honemann, D. Weuster-Botz, H. Dietz. Biotechnological mass production of DNA origami. <em>Nature</em> <strong>2017</strong>, <em>552</em>, 84–87. DOI: 10.1038/nature24650.</p>
+<p>[18] C. M. A. Journot, V. Ramakrishna, M. I. Wallace, A. J. Turberfield. Modifying Membrane Morphology and Interactions with DNA Origami Clathrin-Mimic Networks. <em>ACS Nano</em> <strong>2019</strong>, <em>13</em>, 9973–9979. DOI: 10.1021/acsnano.8b07734.</p>
+<p>[19] A. Michelson et al. Scalable fabrication of chip-integrated 3D-nanostructured electronic devices via DNA-programmable assembly. <em>Science Advances</em> <strong>2025</strong>, <em>11</em>, eadt5620. DOI: 10.1126/sciadv.adt5620.</p>
+</body>
+</html>

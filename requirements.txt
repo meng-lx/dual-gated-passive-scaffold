@@ -1,0 +1,4 @@
+numpy==2.5.5
+matplotlib==3.11.2
+markdown==3.11.4
+pymdown-extensions==14.0
